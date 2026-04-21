@@ -1,0 +1,249 @@
+/* ── App Shell ────────────────────────────────────────── */
+
+/* Sidebar tab — fills container */
+.wb-inline {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--comfy-menu-bg, #2a2a2a);
+  color: var(--comfy-text-color, #e0e0e0);
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.wb-inline .wb-header {
+  border-bottom: 1px solid var(--comfy-border-color, #444);
+}
+
+.wb-inline .wb-body {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+
+.wb-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+}
+
+.wb-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.wb-brand-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--comfy-text-color, #e0e0e0);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-brand-ver {
+  font-weight: 400;
+  font-size: 13px;
+  opacity: 0.5;
+}
+
+.wb-brand-meta {
+  font-size: 12px;
+  color: var(--comfy-text-color, #e0e0e0);
+  opacity: 0.5;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.wb-brand-link {
+  color: var(--comfy-primary-color, #4a9eff);
+  text-decoration: none;
+  opacity: 1;
+}
+
+.wb-brand-link:hover {
+  text-decoration: underline;
+}
+
+.wb-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 30px;
+  margin-left: auto;
+  flex-shrink: 0;
+  background: var(--comfy-input-bg, #333);
+  border: 1px solid var(--comfy-border-color, #555);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Divider between the two tabs at the meeting point. Sits above the
+   indicator so it's visible regardless of which tab is highlighted. */
+.wb-tabs::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 50%;
+  width: 1px;
+  background: var(--comfy-border-color, #555);
+  transform: translateX(-0.5px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wb-tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: var(--comfy-primary-color, #4a9eff);
+  border-radius: 5px;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+  z-index: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+/* Square the inner edge so the highlighted tab butts up against the
+   neighboring tab cleanly, matching the view-toggle group style. */
+.wb-tab-indicator-browse {
+  border-radius: 5px 0 0 5px;
+}
+
+.wb-tab-indicator-save {
+  border-radius: 0 5px 5px 0;
+}
+
+/* Suppress the slide for one paint when leaving Settings, so the indicator
+   simply fades in at the new tab position instead of sliding across. */
+.wb-tab-indicator.wb-no-slide {
+  transition: opacity 0.2s ease;
+}
+
+.wb-tab {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0;
+  padding: 0 14px;
+  font-size: 12px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: var(--comfy-text-color, #aaa);
+  cursor: pointer;
+  transition: color 0.2s;
+  white-space: nowrap;
+  box-sizing: border-box;
+  text-align: center;
+  min-width: 0;
+  height: 100%;
+}
+
+.wb-tab:hover {
+  color: #fff;
+}
+
+.wb-tab.active {
+  color: #fff;
+}
+
+/* ── Body ────────────────────────────────────────────── */
+
+.wb-body {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Common Button Styles ────────────────────────────── */
+
+.wb-btn {
+  padding: 4px 10px;
+  height: 30px;
+  font-size: 12px;
+  background: var(--comfy-input-bg, #333);
+  border: 1px solid var(--comfy-border-color, #555);
+  border-radius: 4px;
+  color: var(--comfy-text-color, #ddd);
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.wb-btn:hover:not(.wb-btn-primary):not(.wb-btn-danger):not(.active) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.wb-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.wb-btn-primary {
+  background: var(--comfy-primary-color, #4a9eff);
+  border-color: var(--comfy-primary-color, #4a9eff);
+  color: #fff;
+}
+
+.wb-btn-primary:hover {
+  filter: brightness(1.15);
+}
+
+.wb-btn-danger {
+  background: var(--comfy-error-color, #e74c3c);
+  border-color: var(--comfy-error-color, #e74c3c);
+  color: #fff;
+}
+
+.wb-btn-danger:hover {
+  filter: brightness(1.15);
+}
+
+.wb-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+}
+
+.wb-icon-btn.active {
+  background: var(--comfy-primary-color, #4a9eff);
+  border-color: var(--comfy-primary-color, #4a9eff);
+  color: #fff;
+}
+
+/* ── Loading / Empty ─────────────────────────────────── */
+
+.wb-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  color: var(--comfy-text-color, #aaa);
+  font-size: 13px;
+}
+
+/* ── Spin animation ──────────────────────────────────── */
+
+@keyframes wb-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.wb-spin {
+  animation: wb-spin 1s linear infinite;
+}

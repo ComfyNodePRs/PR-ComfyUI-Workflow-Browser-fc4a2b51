@@ -1,0 +1,14 @@
+/* Global styles — scoped to workflow browser root */
+
+#comfyui-workflow-browser-root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+  color: var(--comfy-text-color, #e0e0e0);
+  height: 100%;
+}
+
+#comfyui-workflow-browser-root *,
+#comfyui-workflow-browser-root *::before,
+#comfyui-workflow-browser-root *::after {
+  box-sizing: border-box;
+}

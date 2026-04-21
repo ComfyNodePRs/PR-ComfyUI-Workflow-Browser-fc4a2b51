@@ -1,0 +1,232 @@
+/* ?�?� List View Grid System ?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?� */
+
+.wb-list {
+  display: grid;
+  grid-template-columns:
+    96px max-content max-content minmax(0, 1fr)
+    max-content max-content max-content max-content 44px;
+  /* thumb | name | category | desc | tags | updated_by | updated | created | load */
+  gap: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+/* ?�?� Header Row ?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?� */
+
+.wb-list-header {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  gap: 0;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--comfy-text-color, #888);
+  border-bottom: 2px solid var(--comfy-border-color, #444);
+  user-select: none;
+  position: sticky;
+  top: 0;
+  background: var(--comfy-menu-bg, #2a2a2a);
+  z-index: 1;
+}
+
+.wb-list-header > * {
+  padding: 4px 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.wb-list-header > *:last-child {
+  border-right: none;
+}
+
+/* Sortable header */
+.wb-sortable-header {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.15s;
+}
+
+.wb-sortable-header:hover {
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+.wb-sortable-header.wb-sorted {
+  color: var(--comfy-primary-color, #4a9eff);
+}
+
+.wb-sort-arrow {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+/* ?�?� Data Rows ?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?� */
+
+.wb-list-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--comfy-border-color, #333);
+}
+
+.wb-list-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Thumbnail */
+.wb-list-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #111;
+  border-radius: 3px;
+  cursor: pointer;
+  display: block;
+}
+
+.wb-list-thumb-placeholder {
+  background: var(--comfy-input-bg, #1a1a1a);
+  cursor: default;
+}
+
+/* Name */
+.wb-list-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--comfy-text-color, #e0e0e0);
+}
+
+/* Category column */
+.wb-col-category {
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.wb-cat-label {
+  padding: 1px 5px;
+  background: color-mix(in srgb, var(--comfy-primary-color, #4a9eff) 12%, transparent);
+  color: var(--comfy-primary-color, #4a9eff);
+  border-radius: 3px;
+}
+
+/* Category badge ??grid view only (kept for backward compat) */
+.wb-category-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  background: color-mix(in srgb, var(--comfy-primary-color, #4a9eff) 12%, transparent);
+  color: var(--comfy-primary-color, #4a9eff);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* Description */
+.wb-list-desc {
+  font-size: 12px;
+  color: var(--comfy-text-color, #999);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tags */
+.wb-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.wb-tag {
+  font-size: 10px;
+  padding: 1px 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  white-space: nowrap;
+  color: var(--comfy-text-color, #bbb);
+}
+
+/* Meta (updated_by, dates) ??uses display:contents to flatten into parent grid */
+.wb-list-meta {
+  display: contents;
+}
+
+.wb-list-author,
+.wb-list-date {
+  font-size: 12px;
+  color: var(--comfy-text-color, #888);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Date columns (updated / created) */
+.wb-col-updated,
+.wb-col-created {
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+/* Load button */
+.wb-list-load {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  width: 32px;
+  height: 32px;
+}
+
+/* ?�?� Measurement helper (desc hidden during max-content measurement) ?�?� */
+.wb-list.wb-measure-no-desc .wb-col-desc { display: none; }
+
+/* ?�?� Progressive column hiding ?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?� */
+/* Order: tags ??created ??updated_by ??updated ??category */
+
+/* Step 1: hide tags */
+.wb-list.wb-hide-tags {
+  grid-template-columns:
+    96px max-content max-content minmax(0, 1fr)
+    max-content max-content max-content 44px;
+}
+.wb-list.wb-hide-tags .wb-col-tags { display: none; }
+
+/* Step 2: hide created */
+.wb-list.wb-hide-created {
+  grid-template-columns:
+    96px max-content max-content minmax(0, 1fr)
+    max-content max-content 44px;
+}
+.wb-list.wb-hide-created .wb-col-created { display: none; }
+
+/* Step 3: hide updated_by */
+.wb-list.wb-hide-updated-by {
+  grid-template-columns:
+    96px max-content max-content minmax(0, 1fr)
+    max-content 44px;
+}
+.wb-list.wb-hide-updated-by .wb-col-updated-by { display: none; }
+
+/* Step 4: hide updated */
+.wb-list.wb-hide-updated {
+  grid-template-columns:
+    96px max-content max-content minmax(0, 1fr) 44px;
+}
+.wb-list.wb-hide-updated .wb-col-updated { display: none; }
+
+/* Step 5: hide category ??last resort */
+.wb-list.wb-hide-category {
+  grid-template-columns: 96px max-content minmax(0, 1fr) 44px;
+}
+.wb-list.wb-hide-category .wb-col-category { display: none; }

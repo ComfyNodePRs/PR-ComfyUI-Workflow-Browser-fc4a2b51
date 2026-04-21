@@ -1,0 +1,18 @@
+[project]
+name = "comfyui-workflow-browser"
+description = "A workflow library/browser for ComfyUI. Browse, search, and load shared workflows from a designated folder with SQLite-backed metadata."
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+classifiers = [
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Repository = "https://github.com/junopark00/ComfyUI-Workflow-Browser"
+"Bug Tracker" = "https://github.com/junopark00/ComfyUI-Workflow-Browser/issues"
+
+[tool.comfy]
+PublisherId = "junopark00"
+DisplayName = "ComfyUI-Workflow-Browser"
+includes = ["dist/"]
