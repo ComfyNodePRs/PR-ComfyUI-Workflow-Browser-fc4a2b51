@@ -33,9 +33,6 @@ Search for **ComfyUI-Workflow-Browser** in ComfyUI-Manager and install.
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/junopark00/ComfyUI-Workflow-Browser.git
-cd ComfyUI-Workflow-Browser/ui
-npm install
-npm run build
 ```
 Restart ComfyUI. The Workflow Browser tab appears in the sidebar.
 
